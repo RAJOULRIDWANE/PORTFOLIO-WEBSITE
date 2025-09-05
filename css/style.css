@@ -113,6 +113,7 @@ a{
 
 .header .navbar .container .links-list ul li a:hover{
     color: greenyellow;
+    transform: translate(10px);
 }
 .navbar{
     position: relative  ;
@@ -331,7 +332,7 @@ a{
 }
 
 #skills .container .boxs .box{
-    max-width: 360px;
+    max-width: 350px;
     width: 100%;
     min-height: 300px;
     height: 100%;
@@ -713,68 +714,436 @@ textarea{
 /* -------------------------------------------------------------------------------------------------------- */
 
 
-
-
-
+/* phones */
 /* phones */
 @media (max-width: 767px) {
     .container{
         max-width: 767px;
-        /* background-color: red; */
-        margin: auto;
-        
-    }
-
-}
-
-/*Tablets */
-@media (min-width: 768px) and (max-width: 1024px) {
-    .container{
-        max-width: 730px;
-        /* background-color: red; */
+        padding: 0 20px;
         margin: auto;
     }
 
-    .navbar .container{
+    /* Navigation */
+    .navbar .container {
+        padding: 0 15px;
         position: relative;
+        margin-left: 10px;
     }
-    .links-list{
-        background-color: #14B8A6;
-        width: 250px;
+
+    .navbar .container .LOGO-NAME a{
+        padding-left: 90px;
+        font-size: 16px;
+    }
+
+    .navbar .container .LOGO-NAME h1 a{
+        display: none; /* hide RAJOUL */
+    }
+
+    .navbar .container .LOGO-NAME .logo,
+    .navbar .container .LOGO-NAME .logo-hidden,
+    .navbar .container .LOGO-NAME .logo2{
+        width: 35px;
+        height: 32px;
+    }
+
+    /* ✅ show hamburger icon on phones */
+    .navbar .container .links-logo-list .links-logo {
+        visibility: visible ;
         position: absolute;
-        right: 10px;
+        top: 19px;
+        right: 80px;
+        cursor: pointer;
+        padding: 8px;
+    }
+
+    .links-list{
+        background-color: #f3f3f3;
+        width: 200px;
+        position: absolute;
+        right: 55px;
         top: 41px;
         visibility: hidden;
+        opacity: 0;
+        border-radius: 5px;
+        z-index: 1000;
+        transition: visibility 0.3s, opacity 0.3s;
     }
+    
     .links-list ul li{
         list-style: none;
-        margin-bottom: 35px;
-        margin-top: 20px;
+        margin-bottom: 25px;
+        margin-top: 15px;
     }
+    
     .links-list ul li a{
-        padding-left: 30px;
+        padding-left: 20px;
         color: #7E7E7E;
         text-decoration: none;
         transition: 0.3s ease;
         font-size: 14px;
+        display: block;
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover + .links-list {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .links-list:hover {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* ✅ First layer - Image before name and quote on mobile */
+    #first-layer .container{
+        flex-direction: column;
+        padding: 80px 20px 40px;
+        text-align: center;
+    }
+
+    .image-decor{
+        width: 250px;
+        height: 250px;
+        margin-bottom: 30px;
+        order: -1; /* image comes first */
+    }
+
+    .image-decor .image img{
+        max-width: 250px;
+        left: 5px;
+    }
+
+    .NAME-QUOTE-BUTTONS{
+        order: 2;
+        width: 100%;
+    }
+
+    .NAME-QUOTE-BUTTONS .FULLNAME{
+        order: 2; /* after image */
+        margin-bottom: 20px;
+    }
+
+    .NAME-QUOTE-BUTTONS .FULLNAME h1{
+        font-size: 28px;
+    }
+
+    .NAME-QUOTE-BUTTONS .QUOTE{
+        order: 3; /* after name */
+        margin-left: 0;
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+
+    .NAME-QUOTE-BUTTONS .QUOTE h2{
+        font-size: 18px;
+    }
+
+    .NAME-QUOTE-BUTTONS .BUTTONS{
+        order: 4; /* buttons last */
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .NAME-QUOTE-BUTTONS .BUTTONS .CV a, 
+    .NAME-QUOTE-BUTTONS .BUTTONS .HIRE a{
+        width: 150px;
+    }
+
+    /* About section */
+    #about .container .content{
+        padding: 20px;
+        font-size: 14px;
+        line-height: 24px;
+    }
+
+    /* Experiences */
+    #experiences .container .experience-temp{
+        margin: 0 10px;
+        flex-direction: column;
+    }
+
+    #experiences .container .line{
+        display: none;
+    }
+
+    #experiences .container .experience-temp .experience .exp{
+        margin-left: 0;
+        margin-bottom: 20px;
+    }
+
+    #experiences .container .experience-temp .experience .exp::before{
+        display: none;
+    }
+
+    /* Skills */
+    #skills .container .boxs {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+    }
+
+    #skills .container .boxs .box{
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    /* Projects */
+    #projects .container .project .prjcts{
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0 10px;
+    }
+
+    #projects .container .project .prjcts .project-box{
+        max-width: 100%;
+    }
+
+    #projects .container .project .prjcts .project-box .image-area{
+        max-width: 100%;
+    }
+
+    #projects .container .project .prjcts .project-box .image-area .image-box img{
+        width: 100%;
+    }
+
+    /* Contact */
+    .contact-box{
+        flex-direction: column;
+        padding: 20px;
+        margin: 0 10px;
+    }
+
+    .contact-infos{
+        margin-bottom: 30px;
+    }
+
+    .btn{
+        width: 100%;
+        max-width: 300px;
+    }
+
+    textarea{
+        min-width: 100%;
+        max-width: 300px;
+    }
+
+    .submit-message{
+        width: 100%;
+        max-width: 310px;
+    }
+
+    /* Footer */
+    .footer-links ul li{
+        display: block;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .footer-links ul{
+        margin: 20px 0;
+    }
+
+    .footer-copyright{
+        text-align: center;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    /* Body parts titles */
+    .body-parts-title,
+    .body-parts-title-experiences{
+        max-width: 120px;
+    }
+
+    .inside-parts-title,
+    .inside-parts-title-experiences{
+        max-width: 110px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container{
+        max-width: 730px;
+        padding: 0 30px;
+        margin: auto;
+    }
+
+    /* Navigation */
+    .navbar .container{
+        position: relative;
+        padding: 0 20px;
+        height: 60px;
+    }
+
+    .navbar .container .LOGO-NAME a{
+        font-weight: 500;
     }
 
     .navbar .container .links-logo-list .links-logo {
         visibility: visible;
-    } 
-
-    .links-logo-list:hover .links-list {
-        visibility: visible;
+        cursor: pointer;
+        padding: 15px 12px;
+        border-radius: 6px;
+        position: relative;
+        z-index: 1001;
     }
 
+    .navbar .container .links-logo-list .links-logo:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar .container .links-logo-list .links-logo span {
+        transition: all 0.3s ease;
+        transform-origin: center;
+    }
+
+    /* dropdown menu */
+    .links-list{
+        background: #f3f3f3; /* gray background */
+        width: 280px;
+        min-height: 320px;
+        position: absolute;
+        right: -5px;
+        top: 50px;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-15px) scale(0.95);
+        border-radius: 14px;
+        z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px);
+    }
+
+    .links-list::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        right: 30px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #f3f3f3; /* matches gray bg */
+    }
     
+    .links-list ul {
+        padding: 25px 0;
+        margin: 0;
+    }
+    
+    .links-list ul li{
+        list-style: none;
+        margin: 0;
+        opacity: 0;
+        transform: translateX(-25px);
+        transition: all 0.4s ease;
+    }
+    
+    .links-list ul li a{
+        padding: 18px 30px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        font-weight: 500;
+        display: block;
+        border-radius: 10px;
+        margin: 0 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .links-list ul li a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .links-list ul li a:hover::before {
+        left: 100%;
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover + .links-list {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover + .links-list ul li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .links-list:hover {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .links-list:hover ul li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* First layer */
+    #first-layer .container{
+        padding: 80px 30px 40px;
+    }
+
+    .NAME-QUOTE-BUTTONS .FULLNAME h1{
+        font-size: 32px;
+    }
+
+    /* Skills */
+    #skills .container .boxs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    /* Projects */
+    #projects .container .project .prjcts{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    /* Contact */
+    .contact-box{
+        padding: 25px;
+    }
+
+    .btn{
+        width: 280px;
+    }
+
+    textarea{
+        min-width: 280px;
+    }
+
+    .submit-message{
+        width: 290px;
+    }
+
+    /* Footer */
+    .footer-links ul li{
+        margin-right: 15px;
+        margin-left: 15px;
+    }
 }
+
 
 /*Laptops*/
 @media (min-width: 1025px) {
     .container{
         max-width: 1020px;
-        /* background-color: red; */
         margin: auto;
     }
     
@@ -794,5 +1163,219 @@ textarea{
         text-decoration: none;
         transition: 0.3s ease;
         font-size: 14px;
+    }
+
+    /* First layer */
+    #first-layer .container{
+        padding: 0 40px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container{
+        max-width: 730px;
+        padding: 0 30px;
+        margin: auto;
+    }
+
+    /* Navigation */
+    .navbar .container{
+        position: relative;
+        padding: 0 20px;
+        height: 60px;
+    }
+
+    .navbar .container .LOGO-NAME a{
+        font-weight: 500;
+    }
+
+    .navbar .container .links-logo-list .links-logo {
+        visibility: visible;
+        cursor: pointer;
+        padding: 15px 12px;
+        border-radius: 6px;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar .container .links-logo-list .links-logo span {
+        transition: all 0.3s ease;
+        transform-origin: center;
+    }
+
+    
+    /* dropdown menu */
+    .links-list{
+        background: #f3f3f3; /* gray background */
+        width: 280px;
+        min-height: 320px;
+        position: absolute;
+        right: -5px;
+        top: 50px;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-15px) scale(0.95);
+        border-radius: 14px;
+        z-index: 1000;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px);
+    }
+
+    .links-list::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        right: 30px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #f3f3f3; /* matches gray bg */
+    }
+    
+    .links-list ul {
+        padding: 25px 0;
+        margin: 0;
+    }
+    
+    .links-list ul li{
+        list-style: none;
+        margin: 0;
+        opacity: 0;
+        transform: translateX(-25px);
+        transition: all 0.4s ease;
+    }
+    
+    .links-list ul li a{
+        padding: 18px 30px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        font-weight: 500;
+        display: block;
+        border-radius: 10px;
+        margin: 0 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .links-list ul li a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .links-list ul li a:hover::before {
+        left: 100%;
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover + .links-list {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .navbar .container .links-logo-list .links-logo:hover + .links-list ul li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .links-list:hover {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .links-list:hover ul li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* First layer */
+    #first-layer .container{
+        padding: 80px 30px 40px;
+    }
+
+    .NAME-QUOTE-BUTTONS .FULLNAME h1{
+        font-size: 32px;
+    }
+
+    /* Skills */
+    #skills .container .boxs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    /* Projects */
+    #projects .container .project .prjcts{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    /* Contact */
+    .contact-box{
+        padding: 25px;
+    }
+
+    .btn{
+        width: 280px;
+    }
+
+    textarea{
+        min-width: 280px;
+    }
+
+    .submit-message{
+        width: 290px;
+    }
+
+    /* Footer */
+    .footer-links ul li{
+        margin-right: 15px;
+        margin-left: 15px;
+    }
+}
+
+
+/*Laptops*/
+@media (min-width: 1025px) {
+    .container{
+        max-width: 1020px;
+        margin: auto;
+    }
+    
+    .links-list ul li{
+        list-style: none;
+        display: inline-block;
+        margin-right: 10px;
+        margin-left: 10px;
+        padding-right: 10px;
+    }
+
+    .links-list ul li a{
+        padding-right: 10px;
+        padding-bottom: 3px;
+        padding-left: 3px;
+        color: #7E7E7E;
+        text-decoration: none;
+        transition: 0.3s ease;
+        font-size: 14px;
+    }
+
+    /* First layer */
+    #first-layer .container{
+        padding: 0 40px;
     }
 }
